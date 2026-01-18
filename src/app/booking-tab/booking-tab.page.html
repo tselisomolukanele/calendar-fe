@@ -13,5 +13,34 @@
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Booking page"></app-explore-container>
-</ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-text>
+          <h2>Appointment for dental wash</h2>
+        </ion-text>
+        <ion-text>
+          <h2>
+            <ion-icon name="timer-outline" slot="start"></ion-icon>
+            60 minutes
+          </h2>
+        </ion-text>
+      </ion-col>
+      <ion-col>
+        <ion-datetime [(ngModel)]="selectedDate" (ionChange)="onDateChange($event)" presentation="date">
+        </ion-datetime>
+      </ion-col>
+      <ion-col>
+
+        <ion-text *ngIf="!(availableSlots.length > 0)">
+          <h2>Select a date for available slots</h2>
+        </ion-text>
+        <ion-card *ngFor="let slot of availableSlots">
+          <ion-card-header>
+            <ion-card-title [style.color]="slot.available ? 'blue' : 'red'">{{ slot.text }}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid></ion-content>
