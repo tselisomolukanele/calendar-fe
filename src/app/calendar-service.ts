@@ -8,16 +8,16 @@ import { TimeSlot } from './model/time-slot.model';
 })
 export class CalendarService {
 
-  getAvailableSlots(value: Date): Observable<TimeSlot[]> {
-    return of([
-      new TimeSlot('09:00 AM', value.getDate() % 2 === 0),
-      new TimeSlot('10:00 AM', value.getDate() % 2 === 0),
-      new TimeSlot('11:00 AM', value.getDate() % 2 === 0),
-      new TimeSlot('01:00 PM', value.getDate() % 2 === 0),
-      new TimeSlot('02:00 PM', value.getDate() % 2 === 0),
-      new TimeSlot('03:00 PM', value.getDate() % 2 === 0),
-    ])
-    .pipe(delay(200));;
+  getAvailableSlots(date: Date): Observable<TimeSlot[]> {
+
+    return of(
+      [0, 1, 2, 3, 4, 5]
+        .map(i => new TimeSlot(
+          new Date(date.getFullYear(), date.getMonth(), date.getDate(), 9 + i, 0),
+          new Date(date.getFullYear(), date.getMonth(), date.getDate(), 10 + i, 0),
+          date.getDate() % 2 === 0
+        )))
+      .pipe(delay(200));
   }
-  
+
 }
