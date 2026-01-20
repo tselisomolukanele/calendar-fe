@@ -1,0 +1,85 @@
+<ion-grid>
+  <ion-row class="ion-align-items-center" *ngIf="booking.event">
+    <ion-col size="auto">
+      <p>
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </p>
+    </ion-col>
+    <ion-col>
+      <ion-card>
+        <ion-card-header>
+          <ion-card-content>
+            <p>{{ booking.event.title }}</p>
+          </ion-card-content>
+        </ion-card-header>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+  <ion-row class="ion-align-items-center" *ngIf="booking.timeSlot">
+    <ion-col size="auto">
+      <p>
+        <ion-icon name="timer-outline"></ion-icon>
+      </p>
+    </ion-col>
+    <ion-col>
+      <ion-card>
+        <ion-card-header>
+          <ion-card-content>
+            <p>Date: {{ booking.timeSlot.startTime | date }}</p>
+            <p>From: {{ booking.timeSlot.startTime | date:'HH:mm' }}</p>
+            <p>To: {{ booking.timeSlot.endTime | date:'HH:mm' }}</p>
+          </ion-card-content>
+        </ion-card-header>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+  <ion-row class="ion-align-items-center" *ngIf="booking.event">
+    <ion-col size="auto">
+      <p>
+        <ion-icon name="people-outline"></ion-icon>
+      </p>
+    </ion-col>
+    <ion-col>
+      <ion-card>
+        <ion-card-header>
+          <ion-card-content>
+            <p>Host: {{ booking.event.host }}</p>
+            <p>Guest: {{ booking.guest }}</p>
+          </ion-card-content>
+        </ion-card-header>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+  <ion-row class="ion-align-items-center" *ngIf="booking.event">
+    <ion-col size="auto">
+      <p>
+        <ion-icon name="location-outline"></ion-icon>
+      </p>
+    </ion-col>
+    <ion-col>
+      <ion-card>
+        <ion-card-header>
+          <ion-card-content>
+            <p>{{ booking.event.location }}</p>
+          </ion-card-content>
+        </ion-card-header>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+  <ion-row class="ion-align-items-center" *ngIf="booking.event">
+    <ion-col size="auto">
+      <p>
+        <ion-icon name="clipboard-outline"></ion-icon>
+      </p>
+    </ion-col>
+    <ion-col>
+      <ion-card>
+        <ion-card-header>
+          <ion-card-content>
+            <p>{{ booking.event.notes }}</p>
+          </ion-card-content>
+        </ion-card-header>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>

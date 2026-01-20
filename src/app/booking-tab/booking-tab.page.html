@@ -40,7 +40,8 @@
         </ion-text>
         <ion-card *ngFor="let slot of availableSlots" (click)="openModal(event, slot, guest)">
           <ion-card-header>
-            <ion-card-title [style.color]="slot.available ? 'blue' : 'red'">{{ slot.startTime | date:'HH:mm' }} - {{ slot.endTime | date:'HH:mm' }}</ion-card-title>
+            <ion-card-title [style.color]="slot.available ? 'blue' : 'red'">{{ slot.startTime | date:'HH:mm' }} - {{
+              slot.endTime | date:'HH:mm' }}</ion-card-title>
           </ion-card-header>
         </ion-card>
 
@@ -110,7 +111,7 @@
                     </ion-card>
                   </ion-col>
                 </ion-row>
-                                <ion-row class="ion-align-items-center">
+                <ion-row class="ion-align-items-center">
                   <ion-col size="auto">
                     <p>
                       <ion-icon name="location-outline"></ion-icon>
@@ -126,7 +127,7 @@
                     </ion-card>
                   </ion-col>
                 </ion-row>
-                                <ion-row class="ion-align-items-center">
+                <ion-row class="ion-align-items-center">
                   <ion-col size="auto">
                     <p>
                       <ion-icon name="clipboard-outline"></ion-icon>
@@ -149,4 +150,5 @@
 
       </ion-col>
     </ion-row>
-  </ion-grid></ion-content>
+  </ion-grid>
+</ion-content>

@@ -4,6 +4,7 @@ import { IonModal, LoadingController } from '@ionic/angular';
 import { TimeSlot } from '../model/time-slot.model';
 import { Event } from '../model/event.model';
 import { Booking } from '../model/booking.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-booking-tab',
@@ -28,7 +29,8 @@ export class BookingTabPage {
 
   constructor(
     private calendarService: CalendarService,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private router: Router
   ) { }
 
   async updateSlots(date: Date) {
@@ -58,11 +60,12 @@ export class BookingTabPage {
   }
 
   cancel() {
-    this.isModalOpen = false;
+    this.modal.dismiss();
   }
 
   confirm() {
-    this.isModalOpen = false;
+    this.modal.dismiss();
+    this.router.navigate(['/booking-confirmation'], { state: { booking: this.booking } });
   }
 
   openModal(event: Event, slot: TimeSlot, guest: string) {

@@ -5,6 +5,10 @@ const routes: Routes = [
   {
     path: '',
     loadChildren: () => import('./tabs/tabs.module').then(m => m.TabsPageModule)
+  },
+    {
+    path: 'booking-confirmation',
+    loadChildren: () => import('./booking-confirmation/booking-confirmation-module.module').then(m => m.BookingConfirmationModule)
   }
 ];
 @NgModule({
