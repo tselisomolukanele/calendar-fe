@@ -12,7 +12,7 @@ import { TimeSlot } from '../model/time-slot.model';
 export class BookingConfirmationComponent  implements OnInit {
 
   booking: Booking = new Booking(
-    new Event('Sample Event', 60, 'John Doe', 'Conference Room A', 'Bring projector'),
+    new Event(0, 'Sample Event', 60, 'John Doe', 'Conference Room A', 'Bring projector'),
     new TimeSlot(new Date(), new Date(new Date().getTime() + 60 * 60000), true),
     'guest@gmail.com'
   );

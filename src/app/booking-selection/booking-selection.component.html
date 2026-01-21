@@ -16,15 +16,38 @@
   <ion-grid>
     <ion-row>
       <ion-col>
-        <ion-text>
-          <h2>{{ event.title }}</h2>
-        </ion-text>
-        <ion-text>
-          <h2>
-            <ion-icon name="timer-outline" slot="start"></ion-icon>
-            {{ event.duration }} minutes
-          </h2>
-        </ion-text>
+        <ion-item>
+          <ion-select [(ngModel)]="event" label="Book for: " placeholder="Select service">
+            <ion-select-option *ngFor="let event of availableEvents" [value]="event">{{
+              event.title}}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <span *ngIf="event">
+          <ion-text>
+            <p>
+              <ion-icon name="information-circle-outline"></ion-icon>
+              {{ event.title }}
+            </p>
+          </ion-text>
+          <ion-text>
+            <p>
+              <ion-icon name="timer-outline"></ion-icon>
+              {{ event.duration }} minutes
+            </p>
+          </ion-text>
+          <ion-text>
+            <p>
+              <ion-icon name="location-outline"></ion-icon>
+              {{ event.location }}
+            </p>
+          </ion-text>
+          <ion-text>
+            <p>
+              <ion-icon name="clipboard-outline"></ion-icon>
+              {{ event.notes }}
+            </p>
+          </ion-text>
+        </span>
       </ion-col>
       <ion-col>
         <ion-datetime [(ngModel)]="selectedDate" (ionChange)="onDateChange($event)" presentation="date">
@@ -38,12 +61,22 @@
         <ion-text *ngIf="!(availableSlots.length > 0)">
           <h2>Select a date for available slots</h2>
         </ion-text>
-        <ion-card *ngFor="let slot of availableSlots" (click)="openModal(event, slot, guest)">
-          <ion-card-header>
-            <ion-card-title [style.color]="slot.available ? 'blue' : 'red'">{{ slot.startTime | date:'HH:mm' }} - {{
-              slot.endTime | date:'HH:mm' }}</ion-card-title>
-          </ion-card-header>
-        </ion-card>
+        <span *ngIf="event">
+          <ion-toast [isOpen]="isToastOpen" message="Email address is required to book." [duration]="1000"
+            (didDismiss)="setOpen(false)"></ion-toast>
+          <ion-card *ngFor="let slot of availableSlots" (click)="openModal(event, slot, guest)">
+            <ion-card-header>
+              <ion-card-title>
+                <s *ngIf="!slot.available">{{ slot.startTime | date:'HH:mm' }} - {{
+                  slot.endTime | date:'HH:mm' }}
+                </s>
+                <span *ngIf="slot.available">{{ slot.startTime | date:'HH:mm' }} - {{
+                  slot.endTime | date:'HH:mm' }}
+                </span>
+              </ion-card-title>
+            </ion-card-header>
+          </ion-card>
+        </span>
 
         <ion-modal [isOpen]="isModalOpen" (didDismiss)="modalDismissed()">
           <ng-template>
