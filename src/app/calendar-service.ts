@@ -1,23 +1,22 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { Observable, map } from 'rxjs';
 import { TimeSlot } from './model/time-slot.model';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
 export class CalendarService {
+  private calendarBaseUrl = 'http://localhost:8000/calendar';
+
+  constructor(private http: HttpClient) {}
 
   getAvailableSlots(date: Date): Observable<TimeSlot[]> {
 
-    return of(
-      [0, 1, 2, 3, 4, 5]
-        .map(i => new TimeSlot(
-          new Date(date.getFullYear(), date.getMonth(), date.getDate(), 9 + i, 0),
-          new Date(date.getFullYear(), date.getMonth(), date.getDate(), 10 + i, 0),
-          date.getDate() % 2 === 0
-        )))
-      .pipe(delay(200));
+    return this.http.get<any[]>(`${this.calendarBaseUrl}/api/slots?date=${date.toISOString()}`)
+    .pipe(
+      map((responseJson: any[]) => responseJson.map((slotJson: any) => TimeSlot.fromJson(slotJson)))
+    );  
   }
 
 }
