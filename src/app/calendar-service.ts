@@ -43,7 +43,16 @@ export class CalendarService {
       `${this.calendarBaseUrl}/api/event`
     ).pipe(
         map((responseJson: any[]) => responseJson.map((eventJson: any) => Event.fromJson(eventJson)))
-      );;
+      );
+  }
+
+  getBookedEventById(id: string): Observable<Booking> {
+
+    return this.http.get<any>(
+      `${this.calendarBaseUrl}/api/booked-event/${id}`
+    ).pipe(
+        map((bookingJson: any) => Booking.fromJson(bookingJson))
+      );
   }
 
 }

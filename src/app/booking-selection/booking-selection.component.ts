@@ -101,7 +101,7 @@ selectedDate: string = '';
       return;
     }
 
-    this.booking = new Booking(event, slot, guest);
+    this.booking = new Booking(0, event, slot, guest);
     this.isModalOpen = true;
   }
 

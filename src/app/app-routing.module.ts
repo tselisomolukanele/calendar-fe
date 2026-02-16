@@ -7,7 +7,7 @@ const routes: Routes = [
     loadChildren: () => import('./booking-selection/booking-selection-module.module').then(m => m.BookingSelectionModule)
   },
   {
-    path: 'booking-confirmation',
+    path: 'booking-confirmation/:id',
     loadChildren: () => import('./booking-confirmation/booking-confirmation-module.module').then(m => m.BookingConfirmationModule)
   }
 ];
